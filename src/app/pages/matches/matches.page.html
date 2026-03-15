@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>My Matches</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-no-padding">
+
+  <!-- Pending profiles section -->
+  <ng-container *ngIf="pendingCount > 0; else emptyState">
+    <ion-row class="section-label-row">
+      <ion-col>
+        <div class="pending-header-flex">
+          <h3 class="section-label">{{ pendingCount }} Profiles pending with me</h3>
+          <span class="new-pill" *ngIf="newCount > 0">{{ newCount }} NEW</span>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <!-- Horizontal scrolling profile cards -->
+    <div class="profiles-scroll">
+      <ion-card *ngFor="let profile of pendingProfiles" class="match-card" (click)="openProfile(profile)">
+        <img [src]="profile.photos[0]" class="match-card-photo" [alt]="profile.name"
+          (error)="$any($event.target).src='https://ionicframework.com/docs/img/demos/avatar.svg'">
+        <ion-card-content class="ion-no-padding match-card-body">
+          <ion-text color="dark">
+            <p class="match-card-name">{{ profile.name }}</p>
+          </ion-text>
+          <ion-text color="medium">
+            <p class="match-card-summary">{{ formatSummary(profile) }}</p>
+          </ion-text>
+          <ion-row class="match-card-actions">
+            <ion-col>
+              <ion-button expand="block" color="warning" shape="round" size="small" (click)="openProfile(profile)">
+                Yes
+              </ion-button>
+            </ion-col>
+            <ion-col>
+              <ion-button expand="block" fill="outline" color="medium" shape="round" size="small"
+                (click)="declineProfile(profile, $event)">
+                No
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ng-container>
+
+  <!-- Empty State -->
+  <ng-template #emptyState>
+    <ion-grid class="empty-state">
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="auto" class="ion-text-center">
+          <p class="empty-icon">👥</p>
+          <ion-text color="dark">
+            <h2>No pending profiles</h2>
+          </ion-text>
+          <ion-text color="medium">
+            <p>You've reviewed all profiles!</p>
+          </ion-text>
+          <ion-button shape="round" color="primary" class="ion-margin-top" (click)="resetAll()">
+            Reset Profiles
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-template>
+
+  <!-- Daily Recommendations row -->
+  <ion-item detail button (click)="goToSwipe()" class="reco-row">
+
+    <ion-icon slot="start" name="star" color="warning" class="star-icon ion-no-margin">
+    </ion-icon>
+
+    <ion-label color="primary">
+      <strong>Daily Recommendations</strong>
+    </ion-label>
+
+  </ion-item>
+
+</ion-content>
+
+<!-- Bottom Tab Bar -->
+<ion-tab-bar slot="bottom" class="mobile-tab-bar">
+  <ion-tab-button tab="matches" selected>
+    <ion-icon name="heart"></ion-icon>
+    <ion-label>Matches</ion-label>
+  </ion-tab-button>
+  <ion-tab-button tab="daily" (click)="goToSwipe()">
+    <ion-icon name="star"></ion-icon>
+    <ion-label>Daily</ion-label>
+  </ion-tab-button>
+  <ion-tab-button tab="profile">
+    <ion-icon name="person"></ion-icon>
+    <ion-label>Profile</ion-label>
+  </ion-tab-button>
+</ion-tab-bar>

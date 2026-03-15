@@ -1,0 +1,7 @@
+node_modules/
+.angular/
+.angular/cache/
+dist/
+www/
+coverage
+*.log

@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar class="swipe-header">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/matches" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title color="light">Daily Recommendations</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="swipe-content" [scrollY]="false">
+
+  <!-- SWIPE SCENE -->
+  <div class="swipe-scene" *ngIf="!isEmpty">
+    <div class="card-stack">
+      <!-- Background shadow cards for stacked effect -->
+      <div class="stack-shadow stack-shadow-3"></div>
+      <div class="stack-shadow stack-shadow-2"></div>
+
+      <!-- Main Swipe Card -->
+      <div class="swipe-card-main" #swipeCard (touchstart)="onTouchStart($event)" (touchmove)="onTouchMove($event)"
+        (touchend)="onTouchEnd($event)" (mousedown)="onMouseDown($event)" (click)="openProfile()">
+
+        <!-- Photo Area -->
+        <div class="swipe-card-photo">
+          <img [src]="currentProfile!.photos[0]" [alt]="currentProfile!.name"
+            (error)="$any($event.target).src='https://ionicframework.com/docs/img/demos/avatar.svg'">
+
+          <!-- Swipe Direction Overlays -->
+          <div class="overlay overlay-right" [class.show]="overlayVisible === 'right'">
+            <div class="overlay-label">INTERESTED</div>
+          </div>
+          <div class="overlay overlay-left" [class.show]="overlayVisible === 'left'">
+            <div class="overlay-label">NOT INTERESTED</div>
+          </div>
+          <div class="overlay overlay-up" [class.show]="overlayVisible === 'up'">
+            <div class="overlay-label">Shortlisted</div>
+          </div>
+
+          <!-- Photo Count -->
+          <div class="photo-count-mini">
+            <ion-icon name="camera-outline"></ion-icon>
+            <span>{{ currentProfile!.photos.length }}</span>
+          </div>
+        </div>
+
+        <!-- Card Info -->
+        <div class="swipe-card-info">
+          <div class="swipe-badges">
+            <div class="swipe-badge-v2" *ngIf="currentProfile!.verified">
+              <ion-icon name="shield-checkmark-outline" class="primary verified-icon"></ion-icon>
+              <span>Verified</span>
+            </div>
+            <div class="swipe-badge-v2 premium-badge" *ngIf="currentProfile!.premiumNri">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <rect x="48" y="48" width="416" height="416" rx="128" ry="128" fill="none" stroke="currentColor"
+                  stroke-width="32" />
+                <path fill="currentColor" d="M160 352h192l32-128-64 32-64-96-64 96-64-32z" />
+              </svg>
+              <span>Premium NRI</span>
+            </div>
+          </div>
+          <ion-text color="dark">
+            <h2 class="swipe-name">{{ currentProfile!.name }}</h2>
+          </ion-text>
+          <ion-text color="medium">
+            <p class="swipe-summary">{{ formatSummary(currentProfile!) }}</p>
+          </ion-text>
+        </div>
+
+        <!-- ACTION BAR (Now inside the card) -->
+        <div class="action-bar-internal">
+          <!-- Shortlist Button -->
+          <ion-button fill="clear" color="medium" class="shortlist-btn"
+            (click)="doAction('shortlisted'); $event.stopPropagation()">
+            <ion-icon slot="start" name="star-outline"></ion-icon>
+            <ion-label>Shortlisted</ion-label>
+          </ion-button>
+
+          <!-- Like Group -->
+          <div class="like-group">
+            <ion-text color="dark" class="like-label">Like her?</ion-text>
+
+            <!-- Cross / Not Interested -->
+            <ion-button fill="clear" class="action-btn-circle btn-reject"
+              (click)="doAction('not_interested'); $event.stopPropagation()">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+
+            <!-- Tick / Interested -->
+            <ion-button fill="solid" color="warning" class="action-btn-circle btn-accept"
+              (click)="doAction('interested'); $event.stopPropagation()">
+              <ion-icon slot="icon-only" name="checkmark"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div><!-- /swipe-card-main -->
+    </div><!-- /card-stack -->
+
+    <!-- Progress Pill -->
+    <ion-chip class="progress-pill">
+      <ion-label>{{ progressLabel }}</ion-label>
+    </ion-chip>
+  </div><!-- /swipe-scene -->
+
+  <!-- EMPTY STATE -->
+  <div class="swipe-empty" *ngIf="isEmpty">
+    <div class="swipe-empty-icon">✅</div>
+    <ion-text color="light">
+      <h2>All done for today!</h2>
+      <p>You've reviewed all pending profiles.<br>Check back tomorrow for more.</p>
+    </ion-text>
+    <ion-button fill="outline" color="light" shape="round" class="reset-btn" (click)="resetAll()">
+      <ion-icon slot="start" name="refresh-outline"></ion-icon>
+      Start Over
+    </ion-button>
+  </div>
+
+</ion-content>

@@ -1,0 +1,323 @@
+// ── Content Background ───────────────────────────────────────
+.swipe-content {
+  --background: var(--app-background-gradient);
+}
+
+// ── Swipe Scene ──────────────────────────────────────────────
+.swipe-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px 100px;
+  min-height: 100%;
+  position: relative;
+}
+
+.swipe-header {
+  --background: var(--app-header-gradient);
+  --border-width: 0;
+}
+
+// ── Card Stack ───────────────────────────────────────────────
+.card-stack {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  height: calc(100dvh - 150px);
+  min-height: 480px;
+  max-height: 700px;
+  margin: 0 auto;
+}
+
+.swipe-card-info {
+  padding: 16px 20px 12px;
+  background: var(--app-white);
+}
+
+.swipe-name {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: var(--app-black);
+}
+
+.swipe-summary {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--app-gray-700);
+}
+
+// ── Internal Action Bar ──────────────────────────────────────
+.action-bar-internal {
+  padding: 10px 14px 20px;
+  background: var(--app-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid var(--app-gray-50);
+}
+
+.shortlist-btn {
+  font-size: 14px;
+  font-weight: 700;
+  --color: var(--app-gray-700);
+  margin: 0;
+
+  ion-icon {
+    font-size: 20px;
+    margin-right: 6px;
+    color: var(--app-gray-400);
+  }
+}
+
+.like-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.like-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--app-black);
+  margin-right: 4px;
+}
+
+.action-btn-circle {
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0;
+
+  ion-icon {
+    font-size: 28px;
+  }
+
+  &.btn-reject {
+    --color: var(--app-gray-400);
+    --border-width: 1px;
+    --border-style: solid;
+    --border-color: var(--app-gray-200);
+    --background: var(--app-white);
+    width: 44px;
+    height: 38px;
+    --border-radius: 40px;
+  }
+
+  &.btn-accept {
+    width: 60px;
+    height: 38px;
+    --background: var(--app-gold);
+    --color: var(--app-white);
+    --box-shadow: 0 4px 15px var(--app-gold-glow);
+    --border-radius: 40px;
+  }
+}
+
+.stack-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: var(--app-card-radius);
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+  &.stack-shadow-3 {
+    width: 86%;
+    height: 100%;
+    top: -16px;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  &.stack-shadow-2 {
+    width: 93%;
+    height: 100%;
+    top: -8px;
+    z-index: 2;
+    opacity: 0.8;
+    background: rgba(255, 255, 255, 0.6);
+  }
+}
+
+// ── Main Swipe Card ──────────────────────────────────────────
+.swipe-card-main {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: var(--app-white);
+  border-radius: var(--app-card-radius);
+  box-shadow: var(--app-shadow-strong);
+  overflow: hidden;
+  cursor: grab;
+  will-change: transform;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+// ── Card Photo Area ──────────────────────────────────────────
+.swipe-card-photo {
+  position: relative;
+  width: 100%;
+  height: 55%;
+  min-height: 260px;
+  overflow: hidden;
+  background: var(--app-gray-900);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .photo-count-mini {
+    bottom: 12px;
+    right: 12px;
+  }
+}
+
+// ── Badges & Tags ────────────────────────────────────────────
+.swipe-badges {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+// ── Progress Pill ────────────────────────────────────────────
+.progress-pill {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  --background: rgba(255, 255, 255, 0.9);
+  --color: var(--app-gray-800);
+  font-size: 11px;
+  font-weight: 700;
+  z-index: 101;
+  box-shadow: var(--app-shadow-soft);
+}
+
+// ── Overlays ─────────────────────────────────────────────────
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  z-index: 30;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+
+  &.show {
+    opacity: 1;
+  }
+}
+
+.overlay-label {
+  border: 4px solid;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 28px;
+  font-weight: 900;
+  // text-transform: uppercase;
+}
+
+.overlay-right {
+  color: var(--ion-color-success);
+
+  .overlay-label {
+    border-color: var(--ion-color-success);
+    transform: rotate(-10deg);
+  }
+}
+
+.overlay-left {
+  color: var(--ion-color-danger);
+
+  .overlay-label {
+    border-color: var(--ion-color-danger);
+    transform: rotate(10deg);
+  }
+}
+
+.overlay-up {
+  color: var(--ion-color-primary);
+
+  .overlay-label {
+    border-color: var(--ion-color-primary);
+  }
+}
+
+// ── Empty State ──────────────────────────────────────────────
+.swipe-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 40px;
+  text-align: center;
+  color: var(--app-white);
+
+  .swipe-empty-icon {
+    font-size: 80px;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin-bottom: 32px;
+  }
+}
+
+// ── Responsive ───────────────────────────────────────────────
+@media (min-width: 768px) {
+  .swipe-scene {
+    padding: 32px 24px 120px;
+  }
+
+  .card-stack {
+    max-width: 380px;
+    height: 540px;
+    min-height: 535px;
+    margin-top: 20px;
+  }
+
+  .swipe-card-info {
+    padding: 24px 28px 20px;
+  }
+
+}
+
+// Extra tweak for very short screens
+@media (max-height: 650px) {
+  .swipe-scene {
+    padding: 12px 10px 80px;
+  }
+
+  .card-stack {
+    height: calc(100dvh - 120px);
+    min-height: 450px;
+    margin-top: 20px;
+  }
+
+  .swipe-card-photo {
+    height: 50%;
+    min-height: 220px;
+  }
+}

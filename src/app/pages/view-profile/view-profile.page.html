@@ -1,0 +1,112 @@
+<ion-content class="ion-no-padding profile-content" *ngIf="profile">
+
+  <!-- Back toolbar overlaid on hero image -->
+  <ion-toolbar class="hero-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/matches" text="" color="light"></ion-back-button>
+      <ion-text color="light" class="profile-id-header">{{ profile.id }}</ion-text>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Hero Photo -->
+  <div class="profile-hero" (touchstart)="onHeroTouchStart($event)" (touchend)="onHeroTouchEnd($event)">
+    <img [src]="currentPhoto" class="hero-img" [alt]="profile.name"
+      (error)="$any($event.target).src='https://ionicframework.com/docs/img/demos/avatar.svg'">
+
+    <!-- Photo count badge -->
+    <div class="photo-count-mini">
+      <ion-icon name="camera-outline"></ion-icon>
+      <span>{{ photoCountLabel }}</span>
+    </div>
+
+    <!-- Dot navigation -->
+    <div class="hero-dots">
+      <span *ngFor="let photo of profile.photos; let i = index" class="dot" [class.active]="i === currentPhotoIdx"
+        (click)="setPhoto(i)">
+      </span>
+    </div>
+  </div>
+
+  <!-- Profile Info Card -->
+  <ion-card class="profile-card">
+
+    <!-- Name & Summary -->
+    <ion-card-header class="ion-no-padding card-header-inner">
+      <ion-card-title class="profile-name">{{ profile.name }}</ion-card-title>
+      <ion-card-subtitle class="profile-summary">{{ summary }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <!-- Badges -->
+    <div class="swipe-badges ion-margin-top ion-margin-bottom">
+      <div class="swipe-badge-v2" *ngIf="profile.verified">
+        <ion-icon name="shield-checkmark-outline" class="primary verified-icon"></ion-icon>
+        <span>Verified</span>
+      </div>
+      <div class="swipe-badge-v2 premium-badge" *ngIf="profile.premiumNri">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect x="48" y="48" width="416" height="416" rx="128" ry="128" fill="none" stroke="currentColor"
+            stroke-width="32" />
+          <path fill="currentColor" d="M160 352h192l32-128-64 32-64-96-64 96-64-32z" />
+        </svg>
+        <span>Premium NRI</span>
+      </div>
+    </div>
+
+    <ion-item-divider class="card-divider"></ion-item-divider>
+
+    <!-- Detail Grid -->
+    <ion-grid class="detail-grid ion-no-padding">
+      <ion-row>
+        <ion-col size="4" size-sm="3" *ngFor="let item of detailItems" class="detail-col">
+          <div class="detail-item-v2">
+            <ion-icon [name]="item.icon" class="detail-icon" color="primary"></ion-icon>
+            <span class="detail-label">{{ item.label }}</span>
+            <span class="detail-value">{{ item.value }}</span>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- About Section -->
+    <div class="about-section" *ngIf="profile.about">
+      <ion-item-divider class="card-divider"></ion-item-divider>
+      <h3 class="section-title">About</h3>
+      <p class="about-text">{{ profile.about }}</p>
+    </div>
+
+    <!-- Tags / Interests -->
+    <div class="tags-section">
+      <ion-item-divider class="card-divider"></ion-item-divider>
+      <h3 class="section-title">Interests</h3>
+      <div class="tags-row">
+        <ion-chip outline color="primary" class="interest-chip">
+          <ion-icon name="musical-notes-outline" color="primary"></ion-icon>
+          <ion-label>Music</ion-label>
+        </ion-chip>
+        <ion-chip outline color="primary" class="interest-chip">
+          <ion-icon name="airplane-outline" color="primary"></ion-icon>
+          <ion-label>Travel</ion-label>
+        </ion-chip>
+        <ion-chip outline color="primary" class="interest-chip">
+          <ion-icon name="book-outline" color="primary"></ion-icon>
+          <ion-label>Reading</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+
+  </ion-card>
+
+  <!-- Action Buttons -->
+  <div class="profile-actions">
+    <ion-button expand="block" color="warning" shape="round" class="btn-interested" (click)="markInterested()">
+      <ion-icon slot="start" name="heart"></ion-icon>
+      Interested
+    </ion-button>
+
+    <ion-button expand="block" fill="clear" color="medium" class="btn-decline" (click)="markNotInterested()">
+      <ion-icon slot="start" name="close-circle-outline"></ion-icon>
+      Not Interested
+    </ion-button>
+  </div>
+
+</ion-content>

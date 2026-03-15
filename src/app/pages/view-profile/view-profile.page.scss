@@ -1,0 +1,223 @@
+// ── Content ──────────────────────────────────────────────────
+.profile-content {
+  --background: var(--app-gray-100);
+}
+
+// ── Hero Toolbar overlaid on image ───────────────────────────
+.hero-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  --background: transparent;
+  --border-width: 0;
+  --padding-top: 8px;
+
+  ion-back-button {
+    --color: var(--app-white);
+    margin-right: 0;
+  }
+}
+
+.profile-id-header {
+  font-size: 20px;
+  font-weight: 800;
+  margin-left: 8px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+// ── Hero Photo ───────────────────────────────────────────────
+.profile-hero {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+  background: var(--app-black);
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+
+  @media (min-width: 992px) {
+    object-fit: contain;
+    position: relative;
+    bottom: 170px;
+  }
+}
+
+.photo-count-mini {
+  bottom: 24px;
+  right: 16px;
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.2s;
+
+  &.active {
+    background: var(--app-white);
+    width: 20px;
+    border-radius: 4px;
+  }
+}
+
+// ── Profile Card ─────────────────────────────────────────────
+.profile-card {
+  margin: -16px 16px 24px;
+  position: relative;
+  z-index: 5;
+  border-radius: var(--app-card-radius);
+  box-shadow: var(--app-shadow-strong);
+  padding: 20px;
+  background: var(--app-white);
+}
+
+.profile-name {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--app-black);
+  margin-bottom: 6px;
+}
+
+.profile-summary {
+  font-size: 14px;
+  color: var(--app-gray-500);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+// ── Badges ───────────────────────────────────────────────────
+.swipe-badges {
+  display: flex;
+  gap: 16px;
+}
+
+// ── Divider ──────────────────────────────────────────────────
+.card-divider {
+  --background: var(--app-gray-200);
+  --padding-start: 0;
+  min-height: 1px;
+  height: 1px;
+  margin: 16px 0;
+}
+
+// ── Detail Grid ──────────────────────────────────────────────
+.detail-item-v2 {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 4px;
+
+  .detail-icon {
+    font-size: 18px;
+    margin-bottom: 6px;
+    opacity: 0.8;
+  }
+
+  .detail-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--app-gray-300);
+    margin-bottom: 2px;
+  }
+
+  .detail-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--app-gray-800);
+  }
+}
+
+// ── About & Tags ─────────────────────────────────────────────
+.section-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: var(--app-black);
+}
+
+.about-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--app-gray-600);
+  margin: 0;
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.interest-chip {
+  margin: 0;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  --border-radius: 8px;
+  --background: #f8f9ff;
+  --border-color: #e0e4ff;
+
+  ion-icon {
+    font-size: 14px;
+  }
+}
+
+// ── Action Buttons ───────────────────────────────────────────
+.profile-actions {
+  padding: 0 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-interested {
+  height: 56px;
+  font-size: 16px;
+  font-weight: 800;
+  --box-shadow: 0 6px 20px var(--app-gold-glow);
+}
+
+.btn-decline {
+  height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+// ── Responsive ───────────────────────────────────────────────
+@media (min-width: 768px) {
+  .profile-hero {
+    height: auto;
+    min-height: 480px;
+    max-height: 80vh;
+  }
+
+  .profile-card {
+    max-width: 620px;
+    margin: -16px auto 16px;
+  }
+
+  .profile-actions {
+    max-width: 620px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+  }
+}

@@ -1,0 +1,183 @@
+.section-label-row {
+  padding: 16px 16px 12px;
+}
+
+.pending-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.section-label {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--app-white);
+}
+
+.new-pill {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: var(--app-white);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: var(--app-pill-radius);
+  background: transparent;
+  white-space: nowrap;
+}
+
+ion-content {
+  --background: var(--ion-color-primary);
+}
+
+// ── Horizontal Profile Cards ─────────────────────────────────
+.profiles-scroll {
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.match-card {
+  flex-shrink: 0;
+  width: 250px;
+  margin: 0;
+  border-radius: var(--app-card-radius);
+  scroll-snap-align: center;
+  box-shadow: var(--app-shadow-soft);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  border: none;
+  background: var(--app-white);
+  overflow: hidden;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.match-card-photo {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.match-card-body {
+  padding: 16px 20px 20px !important;
+}
+
+.match-card-name {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: var(--app-black);
+}
+
+.match-card-summary {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  color: var(--app-gray-700);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.match-card-actions {
+  ion-col {
+    padding: 0 6px;
+  }
+
+  ion-button {
+    --border-radius: var(--app-pill-radius);
+    height: 48px;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+
+    &[fill="solid"] {
+      --background: var(--app-gold);
+      --color: var(--app-white);
+      --box-shadow: 0 4px 12px var(--app-gold-glow);
+    }
+
+    &[fill="outline"] {
+      --border-color: var(--app-gray-200);
+      --color: var(--app-gray-400);
+    }
+  }
+}
+
+// ── Daily Recommendations Row ────────────────────────────────
+.reco-row {
+  --padding-start: 16px;
+
+  ion-label {
+    font-size: 15px;
+  }
+
+  /* Hide on mobile/tablet because it's redundant with the tab bar */
+  @media (max-width: 1023px) {
+    display: none !important;
+  }
+}
+
+// ── Empty State ──────────────────────────────────────────────
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+
+  .empty-icon {
+    font-size: 56px;
+    color: var(--app-gray-200);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+}
+
+// ── Tab Bar ──────────────────────────────────────────────────
+ion-tab-bar {
+  --background: var(--ion-color-light, var(--app-white));
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.star-icon {
+  width: 30px;
+  height: 18px;
+}
+
+@media (min-width: 1024px) {
+  .mobile-tab-bar {
+    display: none !important;
+  }
+}
+
+/* Show bottom navigation on mobile/tablet */
+@media (max-width: 1023px) {
+  .mobile-tab-bar {
+    --background: var(--ion-color-light, var(--app-white));
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+  }
+}
